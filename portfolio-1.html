@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aadya Aqua — Customise Water Bottles</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #050d12;
+    --white: #f0f9ff;
+    --accent: #00d4ff;
+    --accent2: #0099bb;
+    --gray: #0c1e28;
+    --mid: #5a8a9f;
+    --light: #e0f7ff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(0,212,255,0.4);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 60px;
+    z-index: 100;
+    background: rgba(5,13,18,0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,212,255,0.08);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-dot {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(0,212,255,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(0,212,255,0); }
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--accent); }
+  .nav-call {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-call:hover { background: rgba(0,212,255,0.2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated water background */
+  .hero-water {
+    position: absolute; inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .water-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    animation: waterPulse 6s ease-in-out infinite;
+  }
+  .water-circle:nth-child(1) { width: 700px; height: 700px; top: -200px; right: -100px; animation-delay: 0s; }
+  .water-circle:nth-child(2) { width: 500px; height: 500px; top: 100px; right: 200px; animation-delay: 2s; }
+  .water-circle:nth-child(3) { width: 400px; height: 400px; bottom: 100px; left: -100px; animation-delay: 4s; }
+
+  @keyframes waterPulse {
+    0%,100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(100px, 18vw, 240px);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,212,255,0.05);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    animation: floatText 8s ease-in-out infinite;
+  }
+  @keyframes floatText {
+    0%,100% { transform: translate(-50%,-50%) translateY(0); }
+    50% { transform: translate(-50%,-50%) translateY(-20px); }
+  }
+
+  .hero-tag {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 7.5vw, 100px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-title .aqua { color: var(--accent); }
+  .hero-title .italic { font-style: italic; }
+
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 56px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .hero-desc {
+    max-width: 360px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(240,249,255,0.5);
+  }
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--accent);
+    color: var(--black);
+    text-decoration: none;
+    padding: 18px 36px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: transform 0.2s, gap 0.2s, box-shadow 0.2s;
+    border-radius: 2px;
+  }
+  .hero-cta:hover { transform: translateY(-3px); gap: 24px; box-shadow: 0 16px 40px rgba(0,212,255,0.3); }
+  .hero-cta svg { width: 18px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid rgba(0,212,255,0.08); margin: 0 60px; }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0 60px;
+    gap: 1px;
+    background: rgba(0,212,255,0.06);
+    margin: 0 0 0 0;
+  }
+  .stat { background: var(--black); padding: 48px 40px; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION */
+  .section { padding: 100px 60px; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 60px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(34px, 4.5vw, 60px);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .section-sub {
+    font-size: 0.85rem;
+    color: var(--mid);
+    max-width: 300px;
+    line-height: 1.6;
+    text-align: right;
+  }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--gray);
+    position: relative;
+    overflow: hidden;
+    padding: 50px 36px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .product-card:hover { background: #0f2535; }
+  .product-card.featured {
+    background: linear-gradient(160deg, #0a2030 0%, #0c2a3d 100%);
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+  .product-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--accent);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 2px;
+  }
+
+  /* SVG Bottle illustrations */
+  .bottle-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .bottle-svg {
+    filter: drop-shadow(0 20px 40px rgba(0,212,255,0.2));
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+  .product-card:hover .bottle-svg {
+    transform: translateY(-8px) scale(1.03);
+    filter: drop-shadow(0 30px 50px rgba(0,212,255,0.35));
+  }
+
+  .product-size {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .product-name {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 24px;
+  }
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .product-price-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 28px;
+  }
+  .product-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 32px;
+  }
+  .product-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: rgba(240,249,255,0.55);
+    text-align: left;
+  }
+  .product-feature::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+  .product-btn {
+    display: block;
+    width: 100%;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 14px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    transition: background 0.2s, border-color 0.2s;
+    border-radius: 2px;
+  }
+  .product-btn:hover { background: rgba(0,212,255,0.2); border-color: rgba(0,212,255,0.5); }
+  .product-card.featured .product-btn {
+    background: var(--accent);
+    color: var(--black);
+    border-color: var(--accent);
+  }
+  .product-card.featured .product-btn:hover { opacity: 0.85; }
+
+  /* WHY US */
+  .why { background: var(--gray); padding: 100px 60px; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .why-card {
+    background: var(--black);
+    padding: 44px 32px;
+  }
+  .why-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  .why-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  .why-text { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+
+  /* HOW IT WORKS */
+  .steps { padding: 100px 60px; }
+  .steps-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .step {
+    padding: 40px 32px;
+    border-top: 2px solid rgba(0,212,255,0.15);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .step:hover { border-color: var(--accent); }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.5rem;
+    color: rgba(0,212,255,0.1);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .step-text { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact { padding: 100px 60px; }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .contact-left {}
+  .contact-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .contact-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .contact-heading span { color: var(--accent); }
+  .contact-text { color: var(--mid); line-height: 1.8; font-size: 0.95rem; margin-bottom: 40px; }
+
+  .contact-phone {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 32px;
+    background: var(--gray);
+    border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .contact-phone:hover { border-color: rgba(0,212,255,0.5); background: rgba(0,212,255,0.05); }
+  .phone-icon {
+    width: 50px; height: 50px;
+    background: rgba(0,212,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+  .phone-details {}
+  .phone-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 4px;
+  }
+  .phone-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .contact-right {
+    background: var(--gray);
+    padding: 50px 44px;
+    border: 1px solid rgba(0,212,255,0.08);
+    border-radius: 4px;
+  }
+  .contact-right h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+  .contact-right p { color: var(--mid); font-size: 0.85rem; margin-bottom: 32px; }
+
+  .form-field { margin-bottom: 20px; }
+  .form-field label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    width: 100%;
+    background: rgba(0,212,255,0.04);
+    border: 1px solid rgba(0,212,255,0.12);
+    color: var(--white);
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus { border-color: rgba(0,212,255,0.5); }
+  .form-field select option { background: #0c1e28; }
+  .form-field textarea { resize: vertical; min-height: 90px; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    border-top: 1px solid rgba(0,212,255,0.08);
+  }
+  .footer-copy { font-size: 0.78rem; color: var(--mid); }
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--mid);
+  }
+  .footer-right span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links, .nav-call { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .hero-bottom { flex-direction: column; gap: 28px; align-items: flex-start; }
+    .divider { margin: 0 24px; }
+    .stats { grid-template-columns: 1fr; padding: 0 24px; }
+    .section { padding: 60px 24px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .why { padding: 60px 24px; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .steps { padding: 60px 24px; }
+    .steps-list { grid-template-columns: 1fr 1fr; }
+    .contact { padding: 60px 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  /* WhatsApp Float */
+  .wa-float {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 22px 14px 18px;
+    border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .wa-float:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.55); }
+  .wa-float svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* Address card */
+  .address-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 22px 26px;
+    background: var(--gray);
+    border: 1px solid rgba(0,212,255,0.12);
+    border-radius: 4px;
+  }
+  .address-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,212,255,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+  .address-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 5px;
+  }
+  .address-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* Instagram QR section */
+  .insta-section {
+    background: var(--gray);
+    padding: 80px 60px;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    border-top: 1px solid rgba(0,212,255,0.06);
+  }
+  .insta-left { flex: 1; }
+  .insta-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #f58529;
+    margin-bottom: 16px;
+  }
+  .insta-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .insta-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #f58529;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(245,133,41,0.3);
+    padding-bottom: 3px;
+    transition: border-color 0.2s;
+    margin-bottom: 20px;
+    display: flex;
+  }
+  .insta-handle:hover { border-color: #f58529; }
+  .insta-desc { color: var(--mid); font-size: 0.9rem; line-height: 1.7; }
+  .insta-right { flex-shrink: 0; text-align: center; }
+  .qr-wrap {
+    width: 210px; height: 210px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(245,133,41,0.25);
+    border: 3px solid rgba(245,133,41,0.25);
+  }
+  .qr-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .qr-scan-label {
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .insta-section { flex-direction: column; padding: 60px 24px; gap: 40px; align-items: flex-start; }
+    .qr-wrap { width: 170px; height: 170px; }
+    .wa-float span { display: none; }
+    .wa-float { padding: 14px; border-radius: 50%; }
+  }
+
+  .insta-big-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: rgba(245,133,41,0.08);
+    border: 2px solid rgba(245,133,41,0.3);
+    border-radius: 16px;
+    padding: 36px 40px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .insta-big-btn:hover { background: rgba(245,133,41,0.15); border-color: #f58529; transform: translateY(-4px); }
+  .insta-big-handle { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: #f58529; }
+  .insta-big-sub { font-size: 0.75rem; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    Aadya Aqua
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:8887532221" class="nav-call">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    8887532221
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-water">
+    <div class="water-circle"></div>
+    <div class="water-circle"></div>
+    <div class="water-circle"></div>
+  </div>
+  <div class="hero-bg-text">AQUA</div>
+  <div class="hero-tag">100% Customisable · Eco-Friendly · BPA Free</div>
+  <h1 class="hero-title">
+    Your Brand.<br>Your <span class="aqua italic">Bottle.</span><br>Your Story.
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">Aadya Aqua crafts premium customise water bottles for businesses, events & personal use. Pure hydration, pure identity.</p>
+    <a href="#products" class="hero-cta">
+      Shop Bottles
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Bottle Sizes</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Customisable</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">BPA</div>
+    <div class="stat-label">Free & Safe</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-header">
+    <h2 class="section-title">Our<br>Bottles</h2>
+    <p class="section-sub">Choose your size. Customise your design. We deliver purity.</p>
+  </div>
+  <div class="products-grid">
+
+    <!-- 1 Litre -->
+    <div class="product-card">
+      <div class="bottle-wrap">
+        <svg class="bottle-svg" width="120" height="240" viewBox="0 0 120 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cap -->
+          <rect x="42" y="10" width="36" height="18" rx="4" fill="#00b8d9"/>
+          <rect x="46" y="6" width="28" height="8" rx="3" fill="#00d4ff"/>
+          <!-- Neck -->
+          <rect x="44" y="28" width="32" height="20" rx="2" fill="#0099bb"/>
+          <!-- Body -->
+          <rect x="28" y="48" width="64" height="168" rx="10" fill="url(#bottle1grad)"/>
+          <!-- Water fill -->
+          <rect x="30" y="90" width="60" height="124" rx="8" fill="url(#watergrad1)" opacity="0.5"/>
+          <!-- Label area -->
+          <rect x="30" y="100" width="60" height="90" rx="4" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+          <text x="60" y="142" text-anchor="middle" fill="rgba(0,212,255,0.6)" font-family="sans-serif" font-size="8" font-weight="bold" letter-spacing="2">AADYA</text>
+          <text x="60" y="154" text-anchor="middle" fill="rgba(0,212,255,0.4)" font-family="sans-serif" font-size="6" letter-spacing="1">AQUA</text>
+          <!-- Shine -->
+          <rect x="34" y="52" width="10" height="150" rx="5" fill="rgba(255,255,255,0.06)"/>
+          <!-- Bottom -->
+          <rect x="28" y="210" width="64" height="6" rx="3" fill="#006680"/>
+          <defs>
+            <linearGradient id="bottle1grad" x1="28" y1="48" x2="92" y2="216" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1a4a5e"/>
+              <stop offset="100%" stop-color="#0a2535"/>
+            </linearGradient>
+            <linearGradient id="watergrad1" x1="30" y1="90" x2="90" y2="214" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#0066ff" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="product-size">1 L</div>
+      <div class="product-name">Standard Bottle</div>
+      <div class="product-price">₹380</div>
+      <div class="product-price-label">Per Bottle · Pack of 12</div>
+      <div class="product-features">
+        <div class="product-feature">Perfect for daily use & office</div>
+        <div class="product-feature">Custom label printing</div>
+        <div class="product-feature">Leak-proof cap</div>
+        <div class="product-feature">BPA-free material</div>
+      </div>
+      <a href="tel:8887532221" class="product-btn">Order Now</a>
+    </div>
+
+    <!-- 500 ml -->
+    <div class="product-card featured">
+      <div class="product-badge">Popular</div>
+      <div class="bottle-wrap">
+        <svg class="bottle-svg" width="100" height="200" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="36" y="10" width="28" height="14" rx="3" fill="#00c8f0"/>
+          <rect x="39" y="6" width="22" height="7" rx="2" fill="#00d4ff"/>
+          <rect x="37" y="24" width="26" height="16" rx="2" fill="#0090b0"/>
+          <rect x="22" y="40" width="56" height="142" rx="9" fill="url(#bottle2grad)"/>
+          <rect x="24" y="78" width="52" height="102" rx="7" fill="url(#watergrad2)" opacity="0.55"/>
+          <rect x="24" y="86" width="52" height="76" rx="4" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.25)" stroke-width="1.5"/>
+          <text x="50" y="122" text-anchor="middle" fill="rgba(0,212,255,0.7)" font-family="sans-serif" font-size="7" font-weight="bold" letter-spacing="2">AADYA</text>
+          <text x="50" y="133" text-anchor="middle" fill="rgba(0,212,255,0.5)" font-family="sans-serif" font-size="5.5" letter-spacing="1">AQUA</text>
+          <rect x="27" y="44" width="8" height="126" rx="4" fill="rgba(255,255,255,0.07)"/>
+          <rect x="22" y="176" width="56" height="5" rx="2.5" fill="#005570"/>
+          <defs>
+            <linearGradient id="bottle2grad" x1="22" y1="40" x2="78" y2="182" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1e5570"/>
+              <stop offset="100%" stop-color="#0a2535"/>
+            </linearGradient>
+            <linearGradient id="watergrad2" x1="24" y1="78" x2="76" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#0044ee" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="product-size">500 ml</div>
+      <div class="product-name">Slim Bottle</div>
+      <div class="product-price">₹350</div>
+      <div class="product-price-label">Per Bottle · Pack of 24</div>
+      <div class="product-features">
+        <div class="product-feature">Ideal for events & gifting</div>
+        <div class="product-feature">Premium label quality</div>
+        <div class="product-feature">Wide-mouth opening</div>
+        <div class="product-feature">BPA-free material</div>
+      </div>
+      <a href="tel:8887532221" class="product-btn">Order Now</a>
+    </div>
+
+    <!-- 250 ml -->
+    <div class="product-card">
+      <div class="bottle-wrap">
+        <svg class="bottle-svg" width="85" height="170" viewBox="0 0 85 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="31" y="8" width="23" height="12" rx="3" fill="#00b8d9"/>
+          <rect x="33" y="5" width="19" height="6" rx="2" fill="#00d4ff"/>
+          <rect x="32" y="20" width="21" height="13" rx="2" fill="#0090b0"/>
+          <rect x="18" y="33" width="49" height="124" rx="8" fill="url(#bottle3grad)"/>
+          <rect x="20" y="68" width="45" height="87" rx="6" fill="url(#watergrad3)" opacity="0.5"/>
+          <rect x="20" y="72" width="45" height="66" rx="3" fill="rgba(0,212,255,0.07)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+          <text x="42" y="104" text-anchor="middle" fill="rgba(0,212,255,0.65)" font-family="sans-serif" font-size="6" font-weight="bold" letter-spacing="2">AADYA</text>
+          <text x="42" y="114" text-anchor="middle" fill="rgba(0,212,255,0.45)" font-family="sans-serif" font-size="5" letter-spacing="1">AQUA</text>
+          <rect x="22" y="36" width="7" height="110" rx="3.5" fill="rgba(255,255,255,0.06)"/>
+          <rect x="18" y="152" width="49" height="5" rx="2.5" fill="#005570"/>
+          <defs>
+            <linearGradient id="bottle3grad" x1="18" y1="33" x2="67" y2="157" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1a4555"/>
+              <stop offset="100%" stop-color="#0a2030"/>
+            </linearGradient>
+            <linearGradient id="watergrad3" x1="20" y1="68" x2="65" y2="155" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#0055cc" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="product-size">250 ml</div>
+      <div class="product-name">Mini Bottle</div>
+      <div class="product-price">₹290</div>
+      <div class="product-price-label">Per Bottle · Pack of 48</div>
+      <div class="product-features">
+        <div class="product-feature">Perfect for kids & travel</div>
+        <div class="product-feature">Full-wrap custom print</div>
+        <div class="product-feature">Compact & lightweight</div>
+        <div class="product-feature">BPA-free material</div>
+      </div>
+      <a href="tel:8887532221" class="product-btn">Order Now</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="why" id="why">
+  <div class="section-header">
+    <h2 class="section-title">Why Choose<br>Aadya Aqua?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">💧</div>
+      <div class="why-title">Pure Quality</div>
+      <div class="why-text">Premium food-grade, BPA-free bottles that keep your water safe and fresh every time.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">Full Customisation</div>
+      <div class="why-text">Your logo, brand colors, and design — printed with precision on every bottle.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Fast Delivery</div>
+      <div class="why-text">Quick turnaround on bulk orders. Perfect for events, conferences, and corporate gifting.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <div class="why-title">Bulk Pricing</div>
+      <div class="why-text">Special discounts on large orders. Call us to get the best deal for your requirement.</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="steps" id="how">
+  <div class="section-header">
+    <h2 class="section-title">How It<br>Works</h2>
+  </div>
+  <div class="steps-list">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Choose Your Size</div>
+      <div class="step-text">Pick from 1L, 500ml, or 250ml based on your need and quantity.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Share Your Design</div>
+      <div class="step-text">Send us your logo, artwork, or brief — we handle the rest.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">We Print & Pack</div>
+      <div class="step-text">Your custom bottles are printed and quality-checked carefully.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Delivered to You</div>
+      <div class="step-text">Fast delivery right to your doorstep or event location.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="contact-label">Get In Touch</div>
+      <h2 class="contact-heading">Let's Make Your<br><span>Custom Bottle.</span></h2>
+      <p class="contact-text">Have a bulk order, a custom design idea, or just want to know more? Reach out — we're happy to help you create the perfect bottle for your brand.</p>
+      <a href="tel:8887532221" class="contact-phone">
+        <div class="phone-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="phone-details">
+          <div class="phone-label">Call Us Anytime</div>
+          <div class="phone-num">88875 32221</div>
+        </div>
+      </a>
+      <div class="address-card">
+        <div class="address-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="address-label">Our Address</div>
+          <div class="address-text">Aanand Vihar Colony,<br>Sitapur</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <h3>Send an Enquiry</h3>
+      <p>Fill in details and we'll get back to you shortly.</p>
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Rahul Sharma">
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="98XXXXXXXX">
+      </div>
+      <div class="form-field">
+        <label>Bottle Size</label>
+        <select>
+          <option>1 Litre — ₹4,560/pack (12 bottles · ₹380 each)</option>
+          <option>500 ml — ₹8,400/pack (24 bottles · ₹350 each)</option>
+          <option>250 ml — ₹13,920/pack (48 bottles · ₹290 each)</option>
+          <option>Mix of sizes</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Message / Quantity</label>
+        <textarea placeholder="E.g. Need 500 bottles for a corporate event..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Shukriya! Hum jald hi aapse sampark karenge. 📞')">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- INSTAGRAM -->
+<div class="insta-section">
+  <div class="insta-left">
+    <div class="insta-label">Follow Us on Instagram</div>
+    <h2 class="insta-heading">See Our Work &amp;<br>Latest Designs</h2>
+    <a href="https://instagram.com/aadyacustomizebottel" target="_blank" class="insta-handle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f58529" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @aadyacustomizebottel
+    </a>
+    <p class="insta-desc">Hamare Instagram page par latest bottle designs, client work aur exclusive offers dekhein. DM karein bulk enquiry ke liye!</p>
+  </div>
+  <div class="insta-right">
+    <a href="https://instagram.com/aadyacustomizebottel" target="_blank" class="insta-big-btn">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f58529" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <div class="insta-big-handle">@aadyacustomizebottel</div>
+      <div class="insta-big-sub">Tap to open Instagram</div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Aadya Aqua · Aanand Vihar Colony, Sitapur</span>
+  <div class="footer-right">
+    Made with <span>💧</span> by Aadya Aqua &nbsp;·&nbsp; <span>8887532221</span>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 20) * 0.12;
+    ry += (my - ry - 20) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .product-card, .step, .why-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '40px';
+      ring.style.height = '40px';
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stat, .product-card, .why-card, .step').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+    observer.observe(el);
+  });
+</script>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/918887532221?text=Hello%20Aadya%20Aqua!%20I%20want%20to%20enquire%20about%20custom%20bottles." class="wa-float" target="_blank">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>WhatsApp Us</span>
+</a>
+</body>
+</html>
